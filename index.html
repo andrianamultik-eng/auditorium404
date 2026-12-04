@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Аудиторія № 404: Розсадка перед фіналом</title>
+   <style>
+      :root {
+         --bg: #0f1117;
+         --panel: #181c26;
+         --panel-2: #202634;
+         --border: #2e374b;
+         --text: #e6eaf2;
+         --muted: #98a3b8;
+         --accent: #d4a359;
+         --accent-soft: rgba(212, 163, 89, 0.15);
+         --danger: #d96b6b;
+         --ok: #6bc497;
+         --info: #6fa3d9;
+      }
+
+      * {
+         box-sizing: border-box;
+      }
+
+      body {
+         margin: 0;
+         background: radial-gradient(circle at top, #171c28 0%, #0b0d12 100%);
+         color: var(--text);
+         font-family: 'Georgia', 'Times New Roman', serif;
+         line-height: 1.6;
+         min-height: 100vh;
+         padding: 24px 16px 60px;
+      }
+
+      .container {
+         max-width: 980px;
+         margin: 0 auto;
+      }
+
+      header {
+         border-bottom: 1px solid var(--border);
+         padding-bottom: 18px;
+         margin-bottom: 24px;
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: space-between;
+         align-items: flex-end;
+         gap: 12px;
+      }
+
+      .tag {
+         font-family: system-ui, -apple-system, sans-serif;
+         font-size: 11px;
+         letter-spacing: 0.14em;
+         text-transform: uppercase;
+         color: var(--accent);
+         background: var(--accent-soft);
+         padding: 4px 10px;
+         border-radius: 4px;
+         display: inline-block;
+         margin-bottom: 8px;
+      }
+
+      h1 {
+         margin: 0;
+         font-size: 28px;
+         font-weight: normal;
+         letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+         color: var(--muted);
+         font-size: 15px;
+         margin-top: 6px;
+         max-width: 720px;
+      }
+
+      .status-bar {
+         font-family: system-ui, -apple-system, sans-serif;
+         font-size: 13px;
+         color: var(--muted);
+         background: var(--panel);
+         border: 1px solid var(--border);
+         padding: 8px 14px;
+         border-radius: 8px;
+      }
+
+      .grid {
+         display: grid;
+         grid-template-columns: 1.15fr 0.85fr;
+         gap: 20px;
+      }
+
+      @media (max-width: 820px) {
+         .grid {
+            grid-template-columns: 1fr;
+         }
+      }
+
+      .card {
+         background: var(--panel);
+         border: 1px solid var(--border);
+         border-radius: 12px;
+         padding: 20px;
+         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .card h2 {
+         margin: 0 0 12px;
+         font-size: 19px;
+         font-weight: normal;
+         color: var(--accent);
+         border-bottom: 1px solid var(--border);
+         padding-bottom: 8px;
+      }
+
+      /* Дошка і парти */
+      .blackboard {
+         background: #101916;
+         border: 2px solid #35473e;
+         border-radius: 8px;
+         padding: 12px 16px;
+         text-align: center;
+         color: #cfe3d8;
+         font-style: italic;
+         margin-bottom: 18px;
+         font-size: 14px;
+      }
+
+      .classroom-labels {
+         display: flex;
+         justify-content: space-between;
+         font-family: system-ui, sans-serif;
+         font-size: 11px;
+         text-transform: uppercase;
+         letter-spacing: 0.1em;
+         color: var(--muted);
+         margin-bottom: 8px;
+         padding: 0 6px;
+      }
+
+      .desk-row {
+         background: var(--panel-2);
+         border: 1px solid var(--border);
+         border-radius: 10px;
+         padding: 12px;
+         margin-bottom: 14px;
+      }
+
+      .desk-title {
+         font-family: system-ui, sans-serif;
+         font-size: 12px;
+         color: var(--muted);
+         margin-bottom: 8px;
+         display: flex;
+         justify-content: space-between;
+      }
+
+      .seats {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 10px;
+      }
+
+      .seat {
+         border: 1px dashed var(--border);
+         border-radius: 8px;
+         padding: 12px;
+         min-height: 76px;
+         background: rgba(15, 17, 23, 0.55);
+         cursor: pointer;
+         transition: all 0.18s ease;
+         display: flex;
+         flex-direction: column;
+         justify-content: center;
+      }
+
+      .seat:hover {
+         border-color: var(--accent);
+         background: rgba(212, 163, 89, 0.08);
+      }
+
+      .seat.filled {
+         border-style: solid;
+         border-color: #485675;
+         background: #1b2232;
+      }
+
+      .seat-pos {
+         font-family: system-ui, sans-serif;
+         font-size: 10px;
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+         color: var(--muted);
+         margin-bottom: 4px;
+      }
+
+      .seat-name {
+         font-size: 15px;
+         font-weight: bold;
+         color: var(--text);
+      }
+
+      .seat-hint {
+         font-family: system-ui, sans-serif;
+         font-size: 11px;
+         color: var(--accent);
+         margin-top: 3px;
+      }
+
+      /* Список персонажів */
+      .roster {
+         display: flex;
+         flex-direction: column;
+         gap: 10px;
+      }
+
+      .student-card {
+         background: var(--panel-2);
+         border: 1px solid var(--border);
+         border-radius: 9px;
+         padding: 12px 14px;
+         cursor: pointer;
+         transition: 0.18s ease;
+         position: relative;
+      }
+
+      .student-card:hover {
+         border-color: var(--accent);
+      }
+
+      .student-card.selected {
+         border-color: var(--accent);
+         background: rgba(212, 163, 89, 0.14);
+         box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .student-card.seated {
+         opacity: 0.52;
+      }
+
+      .student-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 8px;
+      }
+
+      .student-name {
+         font-weight: bold;
+         font-size: 16px;
+      }
+
+      .badge {
+         font-family: system-ui, sans-serif;
+         font-size: 11px;
+         padding: 2px 8px;
+         border-radius: 999px;
+         background: #2b3346;
+         color: var(--muted);
+      }
+
+      .student-bio {
+         font-size: 13.5px;
+         color: #c5cde0;
+         margin-top: 6px;
+      }
+
+      .student-secret {
+         font-family: system-ui, sans-serif;
+         font-size: 12px;
+         color: var(--accent);
+         margin-top: 6px;
+         padding-top: 6px;
+         border-top: 1px dashed var(--border);
+      }
+
+      /* Кнопки та сюжетний блок */
+      .actions {
+         margin-top: 18px;
+         display: flex;
+         flex-wrap: wrap;
+         gap: 10px;
+      }
+
+      button {
+         font-family: system-ui, -apple-system, sans-serif;
+         font-size: 14px;
+         padding: 10px 16px;
+         border-radius: 8px;
+         border: 1px solid var(--border);
+         background: var(--panel-2);
+         color: var(--text);
+         cursor: pointer;
+         transition: 0.18s ease;
+      }
+
+      button:hover:not(:disabled) {
+         border-color: var(--accent);
+         background: #283042;
+      }
+
+      button.primary {
+         background: var(--accent);
+         color: #121318;
+         border-color: var(--accent);
+         font-weight: 600;
+      }
+
+      button.primary:hover:not(:disabled) {
+         background: #e2b36b;
+      }
+
+      button:disabled {
+         opacity: 0.4;
+         cursor: not-allowed;
+      }
+
+      .story-box {
+         margin-top: 24px;
+         background: var(--panel);
+         border: 1px solid var(--border);
+         border-radius: 12px;
+         padding: 24px;
+         display: none;
+      }
+
+      .story-box.visible {
+         display: block;
+         animation: fadeIn 0.35s ease;
+      }
+
+      @keyframes fadeIn {
+         from {
+            opacity: 0;
+            transform: translateY(8px);
+         }
+
+         to {
+            opacity: 1;
+            transform: translateY(0);
+         }
+      }
+
+      .scene-block {
+         margin-bottom: 18px;
+         padding-bottom: 16px;
+         border-bottom: 1px solid var(--border);
+      }
+
+      .scene-block:last-child {
+         border-bottom: none;
+         margin-bottom: 0;
+         padding-bottom: 0;
+      }
+
+      .scene-label {
+         font-family: system-ui, sans-serif;
+         font-size: 11px;
+         text-transform: uppercase;
+         letter-spacing: 0.12em;
+         color: var(--accent);
+         margin-bottom: 6px;
+      }
+
+      .dialogue {
+         background: rgba(255, 255, 255, 0.03);
+         border-left: 3px solid var(--accent);
+         padding: 10px 14px;
+         margin: 10px 0;
+         font-style: italic;
+         color: #dde3f0;
+      }
+
+      .choice-panel {
+         margin-top: 18px;
+         padding: 16px;
+         background: var(--panel-2);
+         border-radius: 10px;
+         border: 1px solid var(--accent);
+      }
+
+      .choice-panel h3 {
+         margin: 0 0 10px;
+         font-size: 16px;
+         color: var(--accent);
+         font-weight: normal;
+      }
+
+      .choice-btn {
+         display: block;
+         width: 100%;
+         text-align: left;
+         margin-bottom: 8px;
+         padding: 11px 14px;
+      }
+
+      .ending-card {
+         margin-top: 18px;
+         padding: 20px;
+         border-radius: 10px;
+         background: linear-gradient(135deg, rgba(212, 163, 89, 0.14), rgba(24, 28, 38, 0.95));
+         border: 1px solid var(--accent);
+      }
+
+      .ending-title {
+         font-size: 21px;
+         color: var(--accent);
+         margin: 0 0 8px;
+      }
+
+      .metrics {
+         display: flex;
+         gap: 14px;
+         flex-wrap: wrap;
+         font-family: system-ui, sans-serif;
+         font-size: 12px;
+         margin-top: 12px;
+         color: var(--muted);
+      }
+
+      .metric-pill {
+         background: rgba(0, 0, 0, 0.3);
+         padding: 4px 10px;
+         border-radius: 6px;
+         border: 1px solid var(--border);
+      }
+   </style>
+</head>
+
+<body>
+   <div class="container">
+      <header>
+         <div>
+            <span class="tag">Інтерактивна проза • Гіпертекст</span>
+            <h1>Аудиторія № 404: Розсадка перед фіналом</h1>
+            <div class="subtitle">
+               Ти — Куратор Перехідної Аудиторії. Шість людей прийшли писати останній диктант перед тим, як їхні спогади
+               остаточно запечатають. Від того, кого ти посадиш поруч, а кого — біля Вікна в Ніщо, залежить, чи вибухне
+               тут скандал, чи відбудеться прощення.
+            </div>
+         </div>
+         <div class="status-bar" id="statusBar">Посаджено: 0 / 6</div>
+      </header>
+
+      <div class="grid" id="setupArea">
+         <!-- Ліва колонка: Схема класу -->
+         <div class="card">
+            <h2>Схема аудиторії</h2>
+            <div class="blackboard">
+               «Пишіть чесно. Тут не ставлять двійки — тут залишають тільки те, що ви справді мали на увазі».
+            </div>
+
+            <div class="classroom-labels">
+               <span>← Вікно в Ніщо (витягує правду)</span>
+               <span>Прохід до дверей (провокує на дію) →</span>
+            </div>
+
+            <div id="desksContainer"></div>
+
+            <div class="actions">
+               <button class="primary" id="startExamBtn" disabled>Почати диктант і спостерігати</button>
+               <button id="randomSeatBtn">Розсадити навмання</button>
+               <button id="resetSeatBtn">Очистити парти</button>
+            </div>
+         </div>
+
+         <!-- Права колонка: Особові справи -->
+         <div class="card">
+            <h2>Особові справи (натисни, щоб обрати)</h2>
+            <div class="roster" id="rosterContainer"></div>
+         </div>
+      </div>
+
+      <!-- Сюжетний екран -->
+      <div class="story-box" id="storyBox"></div>
+   </div>
+
+   <script>
+      const STUDENTS = [
+         {
+            id: 'solomiya',
+            name: 'Соломія (24)',
+            role: 'Колишня староста курсу',
+            bio: 'Тримає ручку так, ніби це скальпель. Все життя жила за чужими очікуваннями і досі носить у кишені невідправлений лист.',
+            secret: 'Таємниця: Підмінила чужу конкурсну роботу 4 роки тому, щоб отримати стипендію.',
+            prefersWindow: true
+         },
+         {
+            id: 'marko',
+            name: 'Марко (25)',
+            role: 'Вуличний фотограф',
+            bio: 'Дивиться на всіх так, ніби шукає вдалий ракурс. Сміється тоді, коли насправді хоче втекти.',
+            secret: 'Таємниця: Саме його роботу колись підмінила Соломія — але він досі не знає, хто це зробив.',
+            prefersWindow: false
+         },
+         {
+            id: 'klavdiya',
+            name: 'Клавдія Петрівна (58)',
+            role: 'Архіваріус із залізним голосом',
+            bio: 'Знає всі правила, але панічно боїться тиші. Принесла на іспит старий термометр і три запасні олівці.',
+            secret: 'Таємниця: Викреслила ім’я рідного брата зі списку спадкоємців і двадцять років шукає виправдання.',
+            prefersWindow: false
+         },
+         {
+            id: 'ostap',
+            name: 'Остап (29)',
+            role: 'Реставратор старих годинників',
+            bio: 'Мовчить довше, ніж потрібно. Чує, коли хтось бреше, ще до того, як людина договорить речення.',
+            secret: 'Таємниця: Онук того самого брата Клавдії Петрівни; прийшов не писати, а подивитися їй в очі.',
+            prefersWindow: true
+         },
+         {
+            id: 'lida',
+            name: 'Ліда (21)',
+            role: 'Студентка-вечірниця з обпеченими пальцями',
+            bio: 'Постійно крутить на пальці срібний перстень без каменя. Уміє перетворювати будь-яку драму на анекдот.',
+            secret: 'Таємниця: Знає, що Влад збирається спалити свій рукопис одразу після дзвінка.',
+            prefersWindow: false
+         },
+         {
+            id: 'vlad',
+            name: 'Влад (23)',
+            role: 'Автор одного незакінченого роману',
+            bio: 'Сидить згорбившись, наче ховає під светром щось крихке. Ненавидить жалість і пафос.',
+            secret: 'Таємниця: Приніс у кишені запальничку і чернетку, в якій описав усіх присутніх.',
+            prefersWindow: true
+         }
+      ];
+
+      // 3 парти по 2 місця: index 0..5 (парні = Вікно, непарні = Прохід)
+      let seats = [null, null, null, null, null, null];
+      let selectedStudentId = null;
+
+      // Стан сюжету
+      let tension = 0;
+      let truth = 0;
+      let empathy = 0;
+      let currentSeatsSnapshot = [];
+
+      const desksContainer = document.getElementById('desksContainer');
+      const rosterContainer = document.getElementById('rosterContainer');
+      const statusBar = document.getElementById('statusBar');
+      const startExamBtn = document.getElementById('startExamBtn');
+      const storyBox = document.getElementById('storyBox');
+
+      function render() {
+         renderDesks();
+         renderRoster();
+         const seatedCount = seats.filter(Boolean).length;
+         statusBar.textContent = `Посаджено: ${seatedCount} / 6` + (selectedStudentId ? ` • Обрано: ${getStudent(selectedStudentId).name}` : '');
+         startExamBtn.disabled = seatedCount < 6;
+      }
+
+      function getStudent(id) {
+         return STUDENTS.find(s => s.id === id);
+      }
+
+      function renderDesks() {
+         desksContainer.innerHTML = '';
+         for (let d = 0; d < 3; d++) {
+            const row = document.createElement('div');
+            row.className = 'desk-row';
+
+            const title = document.createElement('div');
+            title.className = 'desk-title';
+            title.innerHTML = `<span>Парта № ${d + 1} ${d === 0 ? '(прямо перед столом Куратора)' : d === 2 ? '(остання, найменше нагляду)' : ''}</span><span>${getPairPreview(seats[d * 2], seats[d * 2 + 1])}</span>`;
+            row.appendChild(title);
+
+            const seatsDiv = document.createElement('div');
+            seatsDiv.className = 'seats';
+
+            for (let s = 0; s < 2; s++) {
+               const idx = d * 2 + s;
+               const occupantId = seats[idx];
+               const seatEl = document.createElement('div');
+               seatEl.className = 'seat' + (occupantId ? ' filled' : '');
+
+               const posText = s === 0 ? 'Місце біля Вікна в Ніщо' : 'Місце біля Проходу';
+
+               if (occupantId) {
+                  const st = getStudent(occupantId);
+                  seatEl.innerHTML = `
+          <div class="seat-pos">${posText}</div>
+          <div class="seat-name">${st.name}</div>
+          <div class="seat-hint">Натисни, щоб звільнити або поміняти</div>
+        `;
+               } else {
+                  seatEl.innerHTML = `
+          <div class="seat-pos">${posText}</div>
+          <div class="seat-name" style="color:#6c768c;font-weight:normal;">Вільне місце</div>
+          <div class="seat-hint">${selectedStudentId ? 'Натисни, щоб посадити сюди' : 'Спочатку обери людину праворуч'}</div>
+        `;
+               }
+
+               seatEl.addEventListener('click', () => handleSeatClick(idx));
+               seatsDiv.appendChild(seatEl);
+            }
+
+            row.appendChild(seatsDiv);
+            desksContainer.appendChild(row);
+         }
+      }
+
+      function getPairPreview(id1, id2) {
+         if (!id1 || !id2) return '';
+         const pair = [id1, id2].sort().join('+');
+         const map = {
+            'marko+solomiya': '⚡ Вибухова пара',
+            'klavdiya+ostap': '🕯️ Родинна тінь',
+            'lida+vlad': '🔥 Спільна таємниця',
+            'solomiya+vlad': '✒️ Двоє з чужими текстами',
+            'klavdiya+solomiya': '❄️ Крига і правила',
+            'marko+ostap': '👁️ Спостерігачі'
+         };
+         return map[pair] || '• Несподіване сусідство';
+      }
+
+      function renderRoster() {
+         rosterContainer.innerHTML = '';
+         STUDENTS.forEach(st => {
+            const isSeated = seats.includes(st.id);
+            const isSelected = selectedStudentId === st.id;
+
+            const card = document.createElement('div');
+            card.className = 'student-card' + (isSeated ? ' seated' : '') + (isSelected ? ' selected' : '');
+
+            const seatIdx = seats.indexOf(st.id);
+            let badgeText = isSeated
+               ? `Парта ${Math.floor(seatIdx / 2) + 1} (${seatIdx % 2 === 0 ? 'Вікно' : 'Прохід'})`
+               : 'Очікує';
+
+            card.innerHTML = `
+      <div class="student-top">
+        <span class="student-name">${st.name}</span>
+        <span class="badge">${badgeText}</span>
+      </div>
+      <div class="student-bio"><strong>${st.role}.</strong> ${st.bio}</div>
+      <div class="student-secret">${st.secret}</div>
+    `;
+
+            card.addEventListener('click', () => {
+               if (isSeated) {
+                  // Зняти з парти і зробити активним
+                  seats[seatIdx] = null;
+                  selectedStudentId = st.id;
+               } else {
+                  selectedStudentId = (selectedStudentId === st.id) ? null : st.id;
+               }
+               render();
+            });
+
+            rosterContainer.appendChild(card);
+         });
+      }
+
+      function handleSeatClick(idx) {
+         const currentOccupant = seats[idx];
+
+         if (selectedStudentId) {
+            // Якщо в місці вже хтось сидить — звільняємо його
+            seats[idx] = selectedStudentId;
+            selectedStudentId = currentOccupant || null;
+         } else if (currentOccupant) {
+            // Звільняємо місце
+            seats[idx] = null;
+         }
+         render();
+      }
+
+      document.getElementById('resetSeatBtn').addEventListener('click', () => {
+         seats = [null, null, null, null, null, null];
+         selectedStudentId = null;
+         storyBox.classList.remove('visible');
+         render();
+      });
+
+      document.getElementById('randomSeatBtn').addEventListener('click', () => {
+         const shuffled = [...STUDENTS].sort(() => Math.random() - 0.5).map(s => s.id);
+         seats = shuffled;
+         selectedStudentId = null;
+         render();
+      });
+
+      // Логіка сюжету
+      startExamBtn.addEventListener('click', () => {
+         currentSeatsSnapshot = [...seats];
+         tension = 10;
+         truth = 10;
+         empathy = 10;
+
+         let html = `
+    <div class="scene-block">
+      <div class="scene-label">Акт I • Дзвінок, якого не чути</div>
+      <p>Ти зачиняєш двері аудиторії № 404. За вікном не вулиця, а густий сірий туман, у якому інколи пропливають уривки чужих голосів. Шість ручок одночасно торкаються паперу.</p>
+    </div>
+  `;
+
+         // Аналіз кожної з 3 парт
+         for (let d = 0; d < 3; d++) {
+            const winId = seats[d * 2];
+            const aisleId = seats[d * 2 + 1];
+            const winSt = getStudent(winId);
+            const aisleSt = getStudent(aisleId);
+
+            html += `<div class="scene-block">
+      <div class="scene-label">Парта № ${d + 1} • ${winSt.name} (Вікно) та ${aisleSt.name} (Прохід)</div>
+      ${evaluateDesk(d, winSt, aisleSt)}
+    </div>`;
+         }
+
+         html += `
+    <div class="choice-panel" id="curatorIntervention">
+      <h3>Акт II • Твій хід як Куратора (середина диктанту)</h3>
+      <p style="margin-top:0;color:#c5cde0;font-size:14.5px;">
+        До кінця іспиту лишається десять хвилин. Ти бачиш, що папір під їхніми руками починає темніти від недосказаних слів. Як ти втрутишся?
+      </p>
+      <button class="choice-btn" onclick="resolveEnding('blackout')">
+        <strong>1. Вимкнути світло в аудиторії на 15 секунд</strong> — у темряві ніхто не бачить облич, і люди наважуються сказати те, чого не сказали б при лампі.
+      </button>
+      <button class="choice-btn" onclick="resolveEnding('readAloud')">
+        <strong>2. Попросити першу парту зачитати один рядок уголос</strong> — змусити аудиторію почути чужу правду без прикрас.
+      </button>
+      <button class="choice-btn" onclick="resolveEnding('openDoor')">
+        <strong>3. Відчинити двері в коридор раніше часу</strong> — дати шанс кожному піти, не дописуючи речення до крапки.
+      </button>
+    </div>
+  `;
+
+         storyBox.innerHTML = html;
+         storyBox.classList.add('visible');
+         storyBox.scrollIntoView({behavior: 'smooth'});
+      });
+
+      function evaluateDesk(deskIndex, winSt, aisleSt) {
+         const pair = [winSt.id, aisleSt.id].sort().join('+');
+         let text = '';
+
+         // Ефект місця біля вікна
+         if (winSt.id === 'solomiya') {
+            truth += 12;
+            text += `<p>Біля Вікна в Ніщо <strong>Соломія</strong> бачить у тумані власну залікову книжку чотирирічної давнини. Її пальці тремтять — вона вперше пише не «правильний» текст, а зізнання.</p>`;
+         } else if (winSt.id === 'vlad') {
+            tension += 12;
+            text += `<p>Дивлячись у сіру порожнечу за склом, <strong>Влад</strong> стискає в кишені запальничку. Вікно нагадує йому, що після цього аркуша виправляти вже нічого.</p>`;
+         } else if (winSt.id === 'klavdiya') {
+            tension += 10;
+            truth += 8;
+            text += `<p><strong>Клавдія Петрівна</strong> не звикла сидіти біля вікна: холод від скла змушує її випустити з рук запасний олівець. Її рівний почерк уперше ламається.</p>`;
+         } else {
+            empathy += 6;
+            text += `<p><strong>${winSt.name}</strong> спирається ліктем на підвіконня, вдивляючись у сіре світло, і повільно виводить перші рядки.</p>`;
+         }
+
+         // Взаємодія пари за партою
+         if (pair === 'marko+solomiya') {
+            tension += 18;
+            truth += 20;
+            text += `
+      <div class="dialogue">
+        — Ти досі тримаєш ручку так само, як на третьому курсі, — тихо каже Марко, глянувши на її аркуш. — Зачекай… це ж мій епіграф. Звідки ти його знаєш?<br>
+        — Я не просто його знаю, Марку, — шепоче Соломія, не підводячи очей. — Я тоді підписала його своїм прізвищем.
+      </div>
+      <p>Повітря між ними натягується до дзвону. Якщо на першій парті — ти бачиш це одразу; якщо на третій — вони встигають проговорити все пошепки.</p>
+    `;
+         } else if (pair === 'klavdiya+ostap') {
+            empathy += 18;
+            truth += 16;
+            text += `
+      <div class="dialogue">
+        Остап кладе на край парти старий кишеньковий годинник без стрілок.<br>
+        — Дід казав, що ви завжди спізнювалися на потяги, тітко Клавдіє. Навіть коли хотіли встигнути.<br>
+        Клавдія Петрівна застигає над аркушем: — То ти… ти Михайлів онук?
+      </div>
+      <p>Замість диктанту на їхньому аркуші з’являється список років, які вони промовчали.</p>
+    `;
+         } else if (pair === 'lida+vlad') {
+            empathy += 20;
+            tension -= 8;
+            text += `
+      <div class="dialogue">
+        — Віддай запальничку, — шепоче Ліда, накриваючи його долоню своєю. — Якщо спалиш рукопис тут, дим не вивітриться ніколи. Дай мені просто дочитати останній розділ.
+      </div>
+      <p>Влад повільно розтискає пальці. Напруга на їхній парті спадає, перетворюючись на тиху змову.</p>
+    `;
+         } else if (pair === 'solomiya+vlad') {
+            truth += 14;
+            tension += 10;
+            text += `
+      <div class="dialogue">
+        — Страшно віддавати текст, у якому ти справжній? — питає Влад.<br>
+        — Страшніше все життя носити чужий, — відповідає Соломія.
+      </div>
+    `;
+         } else if (pair === 'klavdiya+solomiya') {
+            tension += 15;
+            text += `<p>Дві жінки, які звикли тримати спину рівно за будь-яких обставин, сидять як дві крижини. Кожна боїться, що інша побачить її слабкість.</p>`;
+         } else {
+            empathy += 8;
+            truth += 6;
+            text += `<p><strong>${winSt.name}</strong> і <strong>${aisleSt.name}</strong> перезираються. Незнайоме сусідство несподівано розв’язує їм язики: без спільного минулого легше написати правду.</p>`;
+         }
+
+         // Бонус/ефект першої або третьої парти
+         if (deskIndex === 0) {
+            truth += 6;
+            text += `<p style="color:#98a3b8;font-size:13.5px;"><em>Оскільки вони сидять на першій парті прямо перед тобою, жоден їхній жест не лишається непоміченим.</em></p>`;
+         } else if (deskIndex === 2) {
+            empathy += 6;
+            text += `<p style="color:#98a3b8;font-size:13.5px;"><em>На останній парті їм здається, що Куратор їх не чує, тому вони говорять вільніше, ніж наважилися б попереду.</em></p>`;
+         }
+
+         return text;
+      }
+
+      window.resolveEnding = function (action) {
+         const panel = document.getElementById('curatorIntervention');
+         if (panel) panel.style.display = 'none';
+
+         if (action === 'blackout') {
+            truth += 18;
+            empathy += 10;
+         } else if (action === 'readAloud') {
+            truth += 22;
+            tension += 18;
+         } else if (action === 'openDoor') {
+            empathy += 14;
+            tension -= 12;
+         }
+
+         const firstDeskWin = getStudent(currentSeatsSnapshot[0]);
+         let actionText = '';
+
+         if (action === 'blackout') {
+            actionText = `<p>Ти клацаєш вимикачем. На п’ятнадцять секунд аудиторію затоплює оксамитова темрява — світиться лише сіра смуга туману за вікном. У темряві чути шелест аркуша, чийсь зірваний подих і тихе: <em>«Вибач, я правда не хотіла, щоб так вийшло»</em>. Коли світло повертається, на трьох партах лежать уже зовсім інші тексти.</p>`;
+         } else if (action === 'readAloud') {
+            actionText = `<p>Ти стукаєш ручкою по столу і просиш <strong>${firstDeskWin.name}</strong> зачитати один рядок. Голос дрижить, але звучить на всю кімнату. Ніхто не сміється — кожен упізнає в чужому реченні власний страх.</p>`;
+         } else {
+            actionText = `<p>Ти прочиняєш двері в коридор раніше дзвінка. Протяг підхоплює кілька незакінчених чернеток, але ніхто не вибігає одразу: усі спершу дописують останнє ім’я на своєму аркуші.</p>`;
+         }
+
+         let endingTitle = '';
+         let endingDesc = '';
+
+         if (truth >= 55 && empathy >= 45) {
+            endingTitle = 'Фінал I: «Чистий аркуш без боргів»';
+            endingDesc = 'Твоя розсадка спрацювала як точний механізм. Старі вузли розв’язалися прямо в аудиторії: Марко й Соломія нарешті проговорили правду, Клавдія Петрівна передала Остапові родинний ключ, а Влад не спалив свій роман. Коли вони виходять за двері, туман за вікном розсіюється — їхні спогади більше не тягнуть їх назад.';
+         } else if (tension >= 55 && truth >= 50) {
+            endingTitle = 'Фінал II: «Вибух у тиші»';
+            endingDesc = 'Правда прозвучала, але надто різко — без анестезії. У кімнаті спалахнула суперечка, після якої ніхто не зможе вдавати, що нічого не сталося. Аркуші списані до країв злим, чесним почерком. Ти ставиш печатку «Зараховано»: іноді чесний розрив кращий за двадцять років мовчазної брехні.';
+         } else if (empathy >= 45 && tension < 40) {
+            endingTitle = 'Фінал III: «Тихе перемир’я»';
+            endingDesc = 'Ти розсадив їх так, що замість зіткнення в аудиторії виникла несподівана підтримка. Вони не встигли розкрити всі старі таємниці, але вперше за довгий час відчули, що не мусять нести свій тягар наодинці. Диктант здано без жодної закресленої літери.';
+         } else if (action === 'openDoor') {
+            endingTitle = 'Фінал IV: «Недописана крапка»';
+            endingDesc = 'Відчинивши двері завчасно, ти подарував їм право не сповідатися до кінця. Дехто пішов із недоказаним реченням, але забрав із собою відчуття, що вибір нарешті належить йому, а не розкладу.';
+         } else {
+            endingTitle = 'Фінал V: «Архів несказаного»';
+            endingDesc = 'Усі шість аркушів акуратно складені на твоєму столі. Люди сиділи ввічливо й обережно — занадто обережно, щоб зачепити найглибші рани. Ти замикаєш аудиторію № 404 до наступної сесії: їм ще доведеться повернутися сюди знову.';
+         }
+
+         const endBlock = document.createElement('div');
+         endBlock.className = 'ending-card';
+         endBlock.innerHTML = `
+    <div class="scene-label">Розв’язка</div>
+    ${actionText}
+    <h3 class="ending-title">${endingTitle}</h3>
+    <p style="margin-bottom:0;">${endingDesc}</p>
+    <div class="metrics">
+      <span class="metric-pill">Глибина правди: ${truth}</span>
+      <span class="metric-pill">Емпатія в залі: ${empathy}</span>
+      <span class="metric-pill">Напруга: ${tension}</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="restartWithNewSeating()">Змінити розсадку й переграти</button>
+    </div>
+  `;
+
+         storyBox.appendChild(endBlock);
+         endBlock.scrollIntoView({behavior: 'smooth'});
+      };
+
+      window.restartWithNewSeating = function () {
+         storyBox.classList.remove('visible');
+         window.scrollTo({top: 0, behavior: 'smooth'});
+      };
+
+      render();
+   </script>
+</body>
+
+</html>
